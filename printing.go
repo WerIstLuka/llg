@@ -7,7 +7,7 @@ import (
 
 var isDebug bool = false
 
-func CheckDebug() {
+func GetDebug() {
 	if os.Getenv("DEBUG") == "true" {
 		isDebug = true
 	}
@@ -19,7 +19,7 @@ func GetDebugPtr() *bool {
 
 func PrintDebug(v ...any) {
 	if isDebug {
-		fmt.Fprintln(os.Stderr, "[DEBUG] ")
+		fmt.Fprint(os.Stderr, "[DEBUG] ")
 		fmt.Fprintln(os.Stderr, v...)
 	}
 }

@@ -1,6 +1,6 @@
-`CheckDebug()` check if the environmental variable 'DEBUG' is set to `true`
+`GetDebug()` check if the environmental variable 'DEBUG' is set to `true`
 
-`GetDebug() *bool` returns a pointer to the debug variable to allow setting it manually
+`GetDebugPtr() *bool` returns a pointer to the debug variable to allow setting it manually
 
 `PrintDebug(v ...any)` acts similiar to `fmt.Println` but only prints when debug is true \
 to set debug either use `CheckDebug` or set it manually with `GetDebug` \
