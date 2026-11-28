@@ -12,3 +12,5 @@ messages are prepended with `[ERROR]`
 `MaxStringLength(source []string) int` returns the length of the longest string in a slice of strings
 
 `NextMultipleInt(source int, multiple int) int` returns the next multiple of source
+
+`HasPipe() bool` returns `true` if the application has a pipe input, otherwise return 'false'

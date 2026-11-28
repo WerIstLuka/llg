@@ -1,5 +1,9 @@
 package llg
 
+import (
+	"os"
+)
+
 func MaxStringLength(source []string) int {
 	var num string = ""
 	var curSize int = 0
@@ -21,4 +25,9 @@ func NextMultipleInt(source int, multiple int) int {
 		result += multiple
 	}
 	return result
+}
+
+func HasPipe() bool {
+	FileInfo, _ := os.Stdin.Stat()
+	return FileInfo.Mode() & os.ModeCharDevice == 0
 }
