@@ -48,8 +48,8 @@ func HasPipe() bool {
 
 func GetPipe(ptr *string) bool {
 	*ptr = ""
-	if !HasPipe() { return true }
+	if !HasPipe() { return false }
 	bytes, _ := io.ReadAll(os.Stdin)
 	*ptr = string(bytes)
-	return false
+	return true
 }
