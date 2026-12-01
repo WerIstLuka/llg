@@ -5,18 +5,6 @@ import (
 	"os"
 )
 
-var isDebug bool = false
-
-func GetDebug() {
-	if os.Getenv("DEBUG") == "true" {
-		isDebug = true
-	}
-}
-
-func GetDebugPtr() *bool {
-	return &isDebug
-}
-
 func PrintDebug(v ...any) {
 	if isDebug {
 		fmt.Fprint(os.Stderr, "[DEBUG] ")

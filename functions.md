@@ -14,3 +14,5 @@ messages are prepended with `[ERROR]`
 `NextMultipleInt(source int, multiple int) int` returns the next multiple of source
 
 `HasPipe() bool` returns `true` if the application has a pipe input, otherwise return 'false'
+
+`GetPipe(ptr *string) bool` fills `*ptr` with stdin and returns `true` if possible, otherwise returns `false`

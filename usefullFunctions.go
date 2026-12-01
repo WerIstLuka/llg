@@ -1,8 +1,22 @@
 package llg
 
 import (
+	"io"
 	"os"
+	"strings"
 )
+
+var isDebug bool = false
+
+func GetDebug() {
+	if strings.ToLower(os.Getenv("DEBUG")) == "true" {
+		isDebug = true
+	}
+}
+
+func GetDebugPtr() *bool {
+	return &isDebug
+}
 
 func MaxStringLength(source []string) int {
 	var num string = ""
@@ -30,4 +44,12 @@ func NextMultipleInt(source int, multiple int) int {
 func HasPipe() bool {
 	FileInfo, _ := os.Stdin.Stat()
 	return FileInfo.Mode() & os.ModeCharDevice == 0
+}
+
+func GetPipe(ptr *string) bool {
+	*ptr = ""
+	if !HasPipe() { return true }
+	bytes, _ := io.ReadAll(os.Stdin)
+	*ptr = string(bytes)
+	return false
 }
